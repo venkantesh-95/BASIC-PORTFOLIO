@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Venkatesh P</title>
+  <link rel="icon" href="letter-v.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6366f1; --secondary: #8b5cf6; --accent: #06b6d4;
+      --glass: rgba(255,255,255,0.1); --glass-border: rgba(255,255,255,0.2);
+      --bg: linear-gradient(135deg, #0c0c1a 0%, #1a1a2e 50%, #16213e 100%);
+      --text: #f8fafc; --text-muted: #94a3b8; --shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    body { 
+      font-family: 'Segoe UI', system-ui, sans-serif; 
+      background: var(--bg); color: var(--text); line-height: 1.7; 
+    }
+    
+    /* Navbar - Consistent across all pages */
+    .navbar { 
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      backdrop-filter: blur(20px); background: var(--glass);
+      border-bottom: 1px solid var(--glass-border); padding: 1rem 5%;
+    }
+    .nav-container { 
+      display: flex; justify-content: space-between; align-items: center; 
+      max-width: 1400px; margin: 0 auto; 
+    }
+    .logo { 
+      font-size: 1.5rem; font-weight: 800; 
+      background: linear-gradient(45deg, var(--primary), var(--accent)); 
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { 
+      color: var(--text-muted); text-decoration: none; font-weight: 500; 
+      transition: all 0.3s ease; position: relative; 
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a::after { 
+      content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; 
+      background: var(--accent); transition: width 0.3s ease; 
+    }
+    .nav-links a:hover::after { width: 100%; }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 140px 5% 4rem; }
+    .section-title { 
+      font-size: clamp(2.5rem, 6vw, 3.5rem); text-align: center; 
+      margin-bottom: 1rem; 
+      background: linear-gradient(45deg, var(--primary), var(--accent)); 
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+      position: relative; 
+    }
+    .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1.2rem; }
+    
+    /* Filter Buttons */
+    .filter-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.8rem 1.5rem; background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 25px; color: var(--text-muted); cursor: pointer; transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .filter-btn.active, .filter-btn:hover { 
+      background: linear-gradient(45deg, var(--primary), var(--accent)); 
+      color: white; border-color: var(--accent); transform: translateY(-2px);
+    }
+    
+    /* Projects Grid */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    
+    .project-card {
+      background: var(--glass); backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border); border-radius: 20px;
+      overflow: hidden; cursor: pointer; transition: all 0.4s ease;
+      position: relative; transform-style: preserve-3d;
+    }
+    .project-card:hover {
+      transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+      box-shadow: 0 35px 80px rgba(99,102,241,0.3);
+      border-color: var(--accent);
+    }
+    .project-image {
+      height: 200px; background: linear-gradient(45deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .project-image::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s ease;
+    }
+    .project-card:hover .project-image::after { left: 100%; }
+    
+    .project-content {
+      padding: 1.5rem; 
+    }
+    .project-title { 
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; 
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .project-desc { color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .project-tag {
+      padding: 0.3rem 0.8rem; background: rgba(99,102,241,0.2);
+      border: 1px solid var(--primary); border-radius: 15px;
+      font-size: 0.8rem; color: var(--primary);
+    }
+    .project-links {
+      display: flex; gap: 1rem; margin-top: 1rem;
+    }
+    .project-link {
+      padding: 0.5rem 1rem; background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 20px; text-decoration: none; color: var(--text-muted);
+      font-size: 0.9rem; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .project-link:hover {
+      background: var(--accent); color: white; border-color: var(--accent);
+    }
+    
+    /* Modal */
+    .modal {
+      display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px); animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+      background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+      margin: 5% auto; padding: 2rem; border-radius: 20px; max-width: 600px;
+      max-height: 80vh; overflow-y: auto; position: relative;
+    }
+    .close { 
+      position: absolute; right: 1.5rem; top: 1.5rem; font-size: 2rem; 
+      color: var(--text-muted); cursor: pointer; transition: color 0.3s ease;
+    }
+    .close:hover { color: var(--accent); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .footer { 
+      text-align: center; padding: 2rem; color: var(--text-muted); 
+      border-top: 1px solid var(--glass-border); margin-top: 4rem;
+    }
+    
+    @media (max-width: 768px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      .filter-buttons { flex-direction: column; align-items: center; }
+      .container { padding: 120px 5% 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">VENKATESH P</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="section-title">Featured Projects</h1>
+    <p class="section-subtitle">Handpicked projects showcasing my skills in Java, React & Full Stack Development</p>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web Apps</button>
+      <button class="filter-btn" data-filter="java">Java</button>
+      <button class="filter-btn" data-filter="hackathon">Hackathons</button>
+    </div>
+    
+    <div class="projects-grid">
+      <!-- Smart India Hackathon Project (Featured) -->
+      <div class="project-card" data-category="hackathon web java">
+        <div class="project-image">🎓</div>
+        <div class="project-content">
+          <h3 class="project-title">Smart Classroom Timetable Scheduler</h3>
+          <p class="project-desc">
+            Selected for <strong>Inter College Hackathon 2025</strong>. Web app that generates 
+            optimized NEP-based timetables using constraint satisfaction algorithms, room 
+            allocation, and teacher preferences.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Java</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">SIH 2025</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" onclick="openModal(0)">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Portfolio Website -->
+      <div class="project-card" data-category="web">
+        <div class="project-image">🌐</div>
+        <div class="project-content">
+          <h3 class="project-title">Interactive Developer Portfolio</h3>
+          <p class="project-desc">
+            Modern responsive portfolio with glassmorphism design, typing animations, 
+            3D project cards, skill progress bars, and smooth interactions built with 
+            vanilla HTML, CSS & JavaScript.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">HTML/CSS</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Responsive</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" onclick="openModal(1)">View Details</a>
+            <a href="#" class="project-link">🔗 Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HackerRank Practice -->
+      <div class="project-card" data-category="java">
+        <div class="project-image">⚡</div>
+        <div class="project-content">
+          <h3 class="project-title">DSA Solutions Repository</h3>
+          <p class="project-desc">
+            100+ solved HackerRank & LeetCode problems focusing on Arrays, Trees, 
+            Graphs, Dynamic Programming, and advanced data structures.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Data Structures</span>
+            <span class="project-tag">Algorithms</span>
+          </div>
+          <div class="project-links">
+            <a href="https://www.hackerrank.com/profile/pvenkatesh06061" target="_blank" class="project-link">📊 HackerRank</a>
+            <a href="https://leetcode.com/umiPuzkQEVz" target="_blank" class="project-link">📊 LeetCode</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Modals -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Venkatesh P | More projects coming soon 🚀</p>
+  </footer>
+
+  <script>
+    // Project data for modals
+    const projects = [
+      {
+        title: "Smart Classroom Timetable Scheduler",
+        desc: "Selected among college teams for Smart India Hackathon 2025. Built constraint-based timetable generator using backtracking algorithms with room/teacher/subject optimization.",
+        tech: ["Java Backend", "React Frontend", "MySQL", "CSS Grid", "Hackathon Winner"],
+        features: ["NEP Compliant", "Auto Room Allocation", "Teacher Preferences", "Conflict Resolution"],
+        challenge: "Optimized for 500+ classes with 95% success rate under 2 seconds"
+      },
+      {
+        title: "Interactive Developer Portfolio",
+        desc: "This very website! Modern glassmorphism design with 3D interactions, typing animations, skill progress bars, and smooth micro-interactions.",
+        tech: ["HTML5", "CSS3", "Vanilla JS", "CSS Grid/Flexbox", "Responsive"],
+        features: ["3D Hover Cards", "Typing Effect", "Skill Animations", "Glassmorphism"],
+        challenge: "Pure CSS/JS animations without frameworks"
+      },
+      {
+        title: "Rubik's Cube Solver Game",
+        desc: "Interactive 3D Rubik's Cube with AI solver implementing CFOP method and pattern recognition algorithms.",
+        tech: ["Three.js", "JavaScript", "WebGL", "AI Algorithms"],
+        features: ["3D Cube Rotation", "Step-by-step Solver", "Timer", "Scramble Generator"],
+        challenge: "Real-time 3D rendering with smooth 60fps animations"
+      }
+    ];
+
+    let currentModalIndex = 0;
+
+    function openModal(index) {
+      currentModalIndex = index;
+      const project = projects[index];
+      document.getElementById('modalBody').innerHTML = `
+        <h2 style="color: var(--accent); margin-bottom: 1rem;">${project.title}</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7;">${project.desc}</p>
+        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Technologies:</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+          ${project.tech.map(t => `<span style="padding: 0.3rem 0.8rem; background: rgba(99,102,241,0.2); border: 1px solid var(--primary); border-radius: 15px; font-size: 0.85rem;">${t}</span>`).join('')}
+        </div>
+        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Key Features:</h4>
+        <ul style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          ${project.features.map(f => `<li style="margin-bottom: 0.3rem;">${f}</li>`).join('')}
+        </ul>
+        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+          <strong>💡 Challenge:</strong> ${project.challenge}
+        </div>
+      `;
+      document.getElementById('projectModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').style.display = 'none';
+    }
+
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category.includes(filter)) {
+            card.style.display = 'block';
+            card.style.animation = 'fadeInUp 0.6s ease forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('projectModal');
+      if (event.target === modal) closeModal();
+    }
+
+    // Add animation keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
